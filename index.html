@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+#loader {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:#ff758c;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  z-index:1000;
+}
+
+.card {
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  display:none; /* hidden until loader disappears */
+}
+
+h1 {
+  color:#ff4d6d;
+}
+
+button {
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes { background:#ff4d6d; color:white; }
+#no { background:#ccc; }
+
+.small {
+  font-size:14px;
+  opacity:0.8;
+  margin-top:5px;
+}
+
+.fade-in {
+  opacity:0;
+  animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity:1; }
+}
+
+.confetti {
+  position:fixed;
+  font-size:24px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall {
+  0% { transform:translateY(-10vh); opacity:1; }
+  100% { transform:translateY(110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader">For someone very special…</div>
+
+<!-- Main card -->
+<div class="card" id="card">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😏</button>
+</div>
+
+<script>
+// Show card after loader
+setTimeout(() => {
+  document.getElementById('loader').style.display = 'none';
+  document.getElementById('card').style.display = 'block';
+}, 3000);
+
+// No button logic
+let noCount = 0;
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+noBtn.onclick = function() {
+  noCount++;
+  if(noCount < 3){
+    yesBtn.style.transform = "scale(" + (1 + noCount*0.3) + ")";
+    this.innerHTML = noCount === 1 ? "Are you sure? 😳" : "Think again 😅";
+  } else {
+    this.style.display = "none";
+    yesBtn.style.transform = "scale(1.8)";
+  }
+};
+
+// Yes button logic
+yesBtn.onclick = function() {
+
+  // Clear page and add fade-in container
+  document.body.innerHTML =
+  "<div id='final' style='height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white;'>" +
+  "<h1 class='fade-in' style='margin-bottom:10px;'>I Love You Baby Girl 💘</h1>" +
+  "<div class='small fade-in' style='animation-delay:0.5s;'>Est. 2018</div>" +
+  "<div class='small fade-in' style='animation-delay:1s;'>Forever, more to go ♾️</div>" +
+  "</div>";
+
+  // Create hearts with slight staggered fade
+  for(let i=0;i<70;i++){
+    let heart = document.createElement("div");
+    heart.className = "confetti fade-in";
+    heart.style.animationDelay = (i*0.05) + "s";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*2+2) + "s";
+    document.body.appendChild(heart);
+  }
+};
+</script>
+
+</body>
+</html>
